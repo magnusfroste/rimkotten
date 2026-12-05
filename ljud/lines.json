@@ -1,0 +1,210 @@
+[
+ {
+  "id": "valj",
+  "text": "Hej! Jag är Kotten. Tryck på en bild, så leker vi med ord."
+ },
+ {
+  "id": "igen",
+  "text": "Vad bra du är! Vill du leka en gång till?"
+ },
+ {
+  "id": "rim-intro",
+  "text": "Nu ska vi rimma. Ord som rimmar låter likadant på slutet, som bil och pil."
+ },
+ {
+  "id": "trumma-intro",
+  "text": "Nu ska vi trumma. Säg ordet och trumma en gång för varje del. Kot. Ten. Det blir två slag. Tryck på bocken när du är klar."
+ },
+ {
+  "id": "ramsa-intro",
+  "text": "Nu ska vi göra ramsor. Lyssna noga, och välj ordet som rimmar."
+ },
+ {
+  "id": "rim-katt",
+  "text": "Vilken bild rimmar på katt?"
+ },
+ {
+  "id": "rim-mus",
+  "text": "Vilken bild rimmar på mus?"
+ },
+ {
+  "id": "rim-sol",
+  "text": "Vilken bild rimmar på sol?"
+ },
+ {
+  "id": "rim-ko",
+  "text": "Vilken bild rimmar på ko?"
+ },
+ {
+  "id": "rim-nyckel",
+  "text": "Vilken bild rimmar på nyckel?"
+ },
+ {
+  "id": "rim-krokodil",
+  "text": "Vilken bild rimmar på krokodil?"
+ },
+ {
+  "id": "rimmar",
+  "text": "De rimmar!"
+ },
+ {
+  "id": "nastan",
+  "text": "Nästan! Lyssna en gång till."
+ },
+ {
+  "id": "ord-katt",
+  "text": "Katt."
+ },
+ {
+  "id": "ord-hatt",
+  "text": "Hatt."
+ },
+ {
+  "id": "ord-mus",
+  "text": "Mus."
+ },
+ {
+  "id": "ord-hus",
+  "text": "Hus."
+ },
+ {
+  "id": "ord-sol",
+  "text": "Sol."
+ },
+ {
+  "id": "ord-stol",
+  "text": "Stol."
+ },
+ {
+  "id": "ord-ko",
+  "text": "Ko."
+ },
+ {
+  "id": "ord-sko",
+  "text": "Sko."
+ },
+ {
+  "id": "ord-nyckel",
+  "text": "Nyckel."
+ },
+ {
+  "id": "ord-cykel",
+  "text": "Cykel."
+ },
+ {
+  "id": "ord-krokodil",
+  "text": "Krokodil."
+ },
+ {
+  "id": "ord-bil",
+  "text": "Bil."
+ },
+ {
+  "id": "ord-mossa",
+  "text": "Mössa."
+ },
+ {
+  "id": "ord-strumpa",
+  "text": "Strumpa."
+ },
+ {
+  "id": "ord-apple",
+  "text": "Äpple."
+ },
+ {
+  "id": "ord-soffa",
+  "text": "Soffa."
+ },
+ {
+  "id": "ord-bat",
+  "text": "Båt."
+ },
+ {
+  "id": "ord-banan",
+  "text": "Banan."
+ },
+ {
+  "id": "ord-elefant",
+  "text": "Elefant."
+ },
+ {
+  "id": "ord-paraply",
+  "text": "Paraply."
+ },
+ {
+  "id": "stav-sol",
+  "text": "Sol. Ett slag!"
+ },
+ {
+  "id": "stav-katt",
+  "text": "Katt. Ett slag!"
+ },
+ {
+  "id": "stav-banan",
+  "text": "Ba. Nan. Två slag!"
+ },
+ {
+  "id": "stav-apple",
+  "text": "Äp. Ple. Två slag!"
+ },
+ {
+  "id": "stav-cykel",
+  "text": "Sy. Kel. Två slag!"
+ },
+ {
+  "id": "stav-elefant",
+  "text": "E. Le. Fant. Tre slag!"
+ },
+ {
+  "id": "stav-krokodil",
+  "text": "Kro. Ko. Dil. Tre slag!"
+ },
+ {
+  "id": "stav-paraply",
+  "text": "Pa. Ra. Ply. Tre slag!"
+ },
+ {
+  "id": "trumma-nastan",
+  "text": "Nästan! Lyssna och trumma med mig."
+ },
+ {
+  "id": "ramsa-katt",
+  "text": "Jag har en liten katt. Den har en fin och röd …"
+ },
+ {
+  "id": "ramsa-ko",
+  "text": "I hagen står en snäll ko. På foten har den en liten …"
+ },
+ {
+  "id": "ramsa-mus",
+  "text": "Det var en gång en liten mus, som bodde i ett litet …"
+ },
+ {
+  "id": "ramsa-sol",
+  "text": "Ute skiner en varm sol. Jag sitter på min lilla …"
+ },
+ {
+  "id": "ramsa-krokodil",
+  "text": "Det var en gång en krokodil, som åkte runt i en röd …"
+ },
+ {
+  "id": "ramsa-hel-katt",
+  "text": "Jag har en liten katt. Den har en fin och röd hatt!"
+ },
+ {
+  "id": "ramsa-hel-ko",
+  "text": "I hagen står en snäll ko. På foten har den en liten sko!"
+ },
+ {
+  "id": "ramsa-hel-mus",
+  "text": "Det var en gång en liten mus, som bodde i ett litet hus!"
+ },
+ {
+  "id": "ramsa-hel-sol",
+  "text": "Ute skiner en varm sol. Jag sitter på min lilla stol!"
+ },
+ {
+  "id": "ramsa-hel-krokodil",
+  "text": "Det var en gång en krokodil, som åkte runt i en röd bil!"
+ }
+]

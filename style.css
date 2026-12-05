@@ -1,0 +1,164 @@
+/* Rimma med Kotten. Sized for an iPad first; everything scales with the screen. */
+:root {
+  --bg: #fbf6ee;
+  --ink: #2b2233;
+  --brand: #7a4a8c;
+  --brand-dark: #553063;
+  --brand-light: #a77bb8;
+  --right: #1f8a6f;
+  --wrong: #b8601f;
+  --card: #ffffff;
+  --glow: #ffc94d;
+  --unit: clamp(14px, 2.4vmin, 24px);
+  /* the picture cards: as large as the screen allows */
+  --pic: clamp(96px, min(36vw, 22vh), 240px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--unit);
+  color: var(--ink);
+  background: var(--bg);
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--unit) * 0.6);
+  padding: calc(var(--unit) * 0.6 + env(safe-area-inset-top)) calc(var(--unit) + env(safe-area-inset-right))
+           calc(var(--unit) + env(safe-area-inset-bottom)) calc(var(--unit) + env(safe-area-inset-left));
+  max-width: 1100px;
+  margin: 0 auto;
+}
+/* Kotten, Skolappar's home button, sits in the top left corner: the bar starts 88 px from the edge */
+.bar { display: flex; align-items: center; gap: var(--unit); min-height: 64px; padding-left: max(0px, calc(88px - var(--unit))); flex: none; }
+.bar .spacer { flex: 1; }
+.progress { flex: 6; height: 0.9em; border-radius: 99px; background: #e6dccb; overflow: hidden; }
+.progress[hidden] { display: none; }
+.progress-fill { height: 100%; width: 0; border-radius: 99px; background: var(--right); transition: width 0.3s; }
+
+.screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--unit); text-align: center; min-height: 0; }
+.screen[hidden] { display: none; }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; background: none; padding: 0; }
+button:focus-visible { outline: 0.2em solid var(--brand-light); outline-offset: 0.15em; }
+button[hidden] { display: none; }
+.icon-button { width: 56px; height: 56px; flex: none; border-radius: 50%; font-size: 1.4em; background: var(--card); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); display: grid; place-items: center; color: var(--brand-dark); }
+.icon-button svg { width: 60%; height: 60%; }
+.icon-button.speak { width: 72px; height: 72px; background: var(--brand); color: #fff; }
+
+/* ---- start: Kotten and three big game buttons ---- */
+#start { overflow-y: auto; justify-content: safe center; padding-bottom: var(--unit); }
+.hello { display: flex; align-items: center; gap: var(--unit); flex: none; }
+.kotten { width: clamp(90px, 20vmin, 170px); height: auto; flex: none; }
+#start-kotten { cursor: pointer; }
+h1 { margin: 0; font-size: 1.9em; line-height: 1.1; color: var(--brand-dark); }
+.games { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--unit); width: 100%; }
+.game {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em;
+  width: clamp(155px, 27vmin, 250px); aspect-ratio: 1 / 1.05; padding: 0.6em; border-radius: 1.2em;
+  background: var(--card); box-shadow: 0 0.3em 0 #e2d6c2, 0 2px 10px rgb(0 0 0 / 0.06);
+}
+.game:active { transform: translateY(0.15em); box-shadow: 0 0.12em 0 #e2d6c2; }
+.game-pics { position: relative; flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.2em; min-height: 0; }
+.game-pics img { max-width: 62%; max-height: 100%; height: auto; }
+.game-pics img + img { max-width: 48%; }
+.game-pics .note { position: absolute; right: 8%; top: 2%; font-size: 2.2em; color: var(--brand); }
+.game-name { font-size: 1.1em; font-weight: 700; color: var(--brand-dark); }
+.stars { margin: 0; font-size: 1.6em; min-height: 1.2em; color: #e0a100; letter-spacing: 0.1em; }
+
+/* ---- a task ---- */
+.ask { display: flex; align-items: center; gap: var(--unit); width: min(100%, 44em); flex: none; }
+.kotten.small { width: clamp(72px, 15vmin, 130px); transition: transform 0.2s; }
+.kotten.talking { animation: talk 0.5s ease-in-out infinite alternate; }
+.caption { flex: 1; margin: 0; font-size: 1.05em; line-height: 1.3; text-align: left; opacity: 0.85; }
+.stage { display: flex; align-items: center; justify-content: center; gap: calc(var(--unit) * 1.2); flex: none; }
+.card { width: var(--pic); height: var(--pic); border-radius: 1.1em; background: var(--card); box-shadow: 0 0.25em 0 #e2d6c2, 0 2px 10px rgb(0 0 0 / 0.06); display: grid; place-items: center; position: relative; flex: none; transition: box-shadow 0.2s, transform 0.2s; }
+.card img { width: 84%; height: 84%; object-fit: contain; pointer-events: none; }
+.stage .target { width: calc(var(--pic) * 1.12); height: calc(var(--pic) * 1.12); border: 0.25em solid var(--brand-light); }
+.stage.kind-pick .target.about { width: var(--pic); height: var(--pic); }
+.blank { border: 0.25em dashed var(--brand-light); background: #f6eff8; }
+.blank span { font-size: 3em; font-weight: 800; color: var(--brand); }
+.blank.filled { border-style: solid; border-color: var(--right); background: var(--card); animation: pop 0.4s; }
+.glow { box-shadow: 0 0 0 0.3em var(--glow), 0 0.25em 0 #e2d6c2 !important; transform: scale(1.06); }
+
+.choices { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(var(--unit) * 1.2); flex: none; }
+.choice { width: var(--pic); height: var(--pic); border-radius: 1.1em; background: var(--card); box-shadow: 0 0.3em 0 #d9cdb8, 0 2px 10px rgb(0 0 0 / 0.08); display: grid; place-items: center; position: relative; touch-action: none; transition: box-shadow 0.2s, transform 0.2s; }
+.choice img { width: 84%; height: 84%; object-fit: contain; pointer-events: none; }
+.choice:active { transform: translateY(0.12em); }
+.choice.dragging { z-index: 5; transition: none; box-shadow: 0 0.8em 1.6em rgb(0 0 0 / 0.2); }
+.choice.right { box-shadow: 0 0 0 0.3em var(--right); }
+.choice.wrong { opacity: 0.55; box-shadow: 0 0 0 0.2em var(--wrong); }
+.mark { position: absolute; right: -0.3em; top: -0.3em; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; font-size: 1.4em; font-weight: 800; color: #fff; background: var(--right); }
+.wrong .mark { background: var(--wrong); }
+.wiggle { animation: wiggle 0.5s; }
+
+/* the drum game */
+.stage.kind-drum { flex-direction: column; gap: calc(var(--unit) * 0.6); }
+.stage.kind-drum .target { width: var(--pic); height: var(--pic); }
+.dots { position: relative; display: flex; gap: 0.5em; justify-content: center; align-items: center; min-height: 2.6em; min-width: 12em; padding: 0.3em 0.8em; border-radius: 99px; background: #f1e9dc; }
+.dot { width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--brand); animation: pop 0.25s; }
+.dot.model { background: var(--glow); border: 0.15em solid #b07d00; }
+.dot.good { background: var(--right); }
+.dots .mark { position: static; width: 1.6em; height: 1.6em; font-size: 1.2em; margin-left: 0.3em; }
+.choices.kind-drum { gap: calc(var(--unit) * 2); }
+.drum { width: clamp(130px, 30vmin, 240px); height: clamp(130px, 30vmin, 240px); border-radius: 50%; background: var(--card); box-shadow: 0 0.35em 0 #d9cdb8, 0 2px 10px rgb(0 0 0 / 0.08); display: grid; place-items: center; touch-action: none; }
+.drum img { width: 86%; height: 86%; pointer-events: none; }
+.drum.hit { animation: hit 0.18s; }
+.ok { width: clamp(84px, 16vmin, 130px); height: clamp(84px, 16vmin, 130px); border-radius: 50%; background: var(--right); color: #fff; box-shadow: 0 0.3em 0 #136150; display: grid; place-items: center; }
+.ok svg { width: 62%; height: 62%; }
+.ok:active { transform: translateY(0.12em); box-shadow: 0 0.1em 0 #136150; }
+
+.feedback { margin: 0; min-height: 1.4em; font-size: 1.1em; font-weight: 600; opacity: 0.85; flex: none; }
+
+/* ---- the end of a round ---- */
+#done { position: relative; }
+.kotten.big { width: clamp(150px, 34vmin, 300px); animation: bounce 1s ease-in-out infinite alternate; }
+.done-buttons { display: flex; flex-wrap: wrap; gap: var(--unit); justify-content: center; }
+.primary, .secondary {
+  min-height: 80px; padding: 0.4em 1.3em; border-radius: 99px; display: inline-flex; align-items: center; gap: 0.5em;
+  font-size: 1.3em; font-weight: 700;
+}
+.primary { color: #fff; background: var(--brand); box-shadow: 0 0.25em 0 var(--brand-dark); }
+.secondary { color: var(--brand-dark); background: var(--card); box-shadow: 0 0.25em 0 #d9cdb8; }
+.primary svg, .secondary svg { width: 1.6em; height: 1.6em; }
+.primary:active, .secondary:active { transform: translateY(0.15em); }
+.reward { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; }
+.reward span { position: absolute; left: 0; top: 0; font-size: 2em; animation: burst 1.4s ease-out both; }
+
+@keyframes burst { from { transform: translate(-50%, -50%) scale(0.2); opacity: 0; } 30% { opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 1; } }
+@keyframes wiggle { 20% { transform: rotate(-6deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); } }
+@keyframes pop { from { transform: scale(0.4); } 70% { transform: scale(1.12); } }
+@keyframes hit { 50% { transform: scale(0.92); } }
+@keyframes talk { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-4%); } }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-6%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* phones in portrait: the caption is for the adult, keep it short */
+@media (max-width: 500px) {
+  .caption { font-size: 0.95em; }
+  .icon-button.speak { width: 64px; height: 64px; }
+}
+/* low landscape screens: Kotten and the caption beside the pictures */
+@media (orientation: landscape) and (max-height: 560px) {
+  :root { --pic: clamp(84px, 30vh, 170px); }
+}
+
+/* the adult part of the start screen: quiet, closed until someone opens it */
+.facts { margin: 0; font-size: 0.8rem; opacity: 0.75; }
+.adult { margin: 0.4rem auto 0; max-width: 40rem; width: 100%; text-align: left; background: #fff; border-radius: 14px; padding: 0.5rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 0.9rem; line-height: 1.45; flex: none; }
+.adult summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.5em; list-style: none; }
+.adult summary::-webkit-details-marker { display: none; }
+.adult summary::before { content: '▸'; transition: transform 0.2s; }
+.adult[open] summary::before { transform: rotate(90deg); }
+.adult p, .adult ul { margin: 0.5rem 0; }
+.adult li { margin: 0.25rem 0; }
+.credit { font-size: 0.75rem; opacity: 0.7; }
+.version { margin: 0; font-size: 0.75rem; opacity: 0.6; }
