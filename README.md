@@ -1,25 +1,26 @@
 # Rimma med Kotten – rim och stavelser
 
-A Skolappar app for förskolan (3–5 years). Three games with the sound of words, all heard, not read:
+Lek med ord för förskolan: hitta bilden som rimmar, trumma stavelserna och gör färdigt Kottens ramsor. Allt läses upp – inget att läsa.
 
-- **Rimma** – Kotten says a word ("katt") and the child picks the picture that rhymes (hatt / mus).
-  Level 1: two pictures, level 2: three. Pairs: katt–hatt, mus–hus, sol–stol, ko–sko, nyckel–cykel,
-  krokodil–bil; no word in the pool rhymes with a word from another pair.
-- **Trumma** – one drum beat per syllable; each beat adds a dot. Tap the green tick when done.
-  A wrong count: Kotten drums the word with you (the dots come with the voice: "Ba. Nan. Två slag!").
-  Words: sol 1, katt 1, ba-nan 2, äp-ple 2, cy-kel 2, e-le-fant 3, kro-ko-dil 3, pa-ra-ply 3.
-  Level 1: one or two syllables, level 2: up to three.
-- **Ramsor** – Kotten says a two-line rhyme and the child picks the last word. Both pictures fit the
-  sense (hatt / mössa, sko / strumpa, hus / äpple, stol / soffa, bil / båt) – only one rhymes.
+![Rimma med Kotten – rim och stavelser](https://www.skolappar.org/images/5372ccc8dc7a6c7305dbf4e8c3923ea8.png)
 
-Rounds of five tasks, then Kotten cheers. Tap or drag a picture onto the big card. A wrong try gets a
-spoken hint and a wiggle; after two tries Kotten shows the answer. No timer, no score to lose.
+**Spela:** https://rimkotten.skolappar.org · **På Skolappar:** [skolappar.org/app/rimkotten](https://www.skolappar.org/app/rimkotten) · öppen källkod (MIT)
 
-## Lpfö 18 (no Lgr22 – `curriculum.json` is `[]`)
+## Om appen
+
+Rimma med Kotten tränar språklig medvetenhet för barn 3–5 år genom tre lekar där allt hörs och visas med bilder. I Rimma säger Kotten ett ord och barnet trycker på bilden som rimmar, till exempel katt – hatt eller mus. I Trumma slår barnet på trumman en gång per stavelse och prickar visar antalet; vid fel trummar Kotten ordet tillsammans med barnet. I Ramsor säger Kotten en tvåradig ramsa, och barnet väljer sista ordet mellan två bilder där bara den ena rimmar. Korta rundor, ingen tid och inga poäng att förlora.
+
+## Läroplanen
+
+Rimma med Kotten är gjord för förskolan och utgår från förskolans läroplan, Lpfö 18.
 
 Förskolan ska ge varje barn förutsättningar att utveckla ett nyanserat talspråk, ordförråd och begrepp
 samt sin förmåga att leka med ord – and an interest in written language. In plain words: språklig
 medvetenhet – hearing how words sound (rhymes, syllables), playing with words and ramsor.
+
+## Om Skolappar
+
+Rimma med Kotten är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lpfö 18 för förskolan, Lgr22 för grundskolan), är gratis att använda och är öppen källkod. Rimma med Kotten körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Files
 
@@ -34,3 +35,13 @@ No speechSynthesis; without sound the pictures still glow in order and the text 
 Progress (levels, rounds) is kept only in `localStorage`. Play data via `window.skolappar?.event(...)`.
 
 Voice: OmniVoice (k2-fsa, CC BY-NC) – the full attribution is in the app's "För vuxna".
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
